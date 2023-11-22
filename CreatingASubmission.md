@@ -11,7 +11,7 @@ To make a submission to the Catalog, its necessary to have a minimum of 2 items.
 ### Process for submitting to a Catalog
 
 The process to submit to the catalog can be visualized as:
-:::image type="content" source="CreatingSubmissionHighLevel.svg" alt-text="Process Flow for submitting to catalog":::
+![TEST](CreatingSubmissionHighLevel.svg)
 
 #### Creating the Package Deployer Package for you solution. 
 The package deployer package can be created in two ways. 
