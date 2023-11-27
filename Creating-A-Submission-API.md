@@ -231,4 +231,4 @@ An example of a minimal submission document. In this case, this is a submission 
 
 This will create a new publisher in the catalog with the publisher ID `tanguy_touzard`, which will be used any time there is an update or additional catalog item for this publisher. It will create new Catalog Item with the Id `action-button` and the display name `Action Button`, as a `Component` type and indicate that this is some there to support Model Apps. It should also be deploying using the `Normal` deployment pattern and includes some screenshots, images, help info and contact info.
 
-Details of what are the possible properties of the submission document can be found [here](Submission-Document\Structure-Documentation.md).
+Details of what are the possible properties of the submission document can be found [here](Structure-Documentation#Structure-Documentation.md).
