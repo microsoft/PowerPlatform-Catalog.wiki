@@ -13,7 +13,7 @@ To make a submission to the Catalog, its necessary to have a minimum of 2 items.
 The process to submit to the catalog can be visualized as:
 ![Process Flow for submitting to catalog](CreatingSubmissionHighLevel.svg)
 
-#### Creating the Package Deployer Package for you solution. 
+### Creating the Package Deployer Package for you solution. 
 The package deployer package can be created in two ways. 
 
 - Creating a package using development tools, such as the PAC CLI, including the solution and any custom deployment steps you want to support. You can find more information on this process [here](https://learn.microsoft.com/power-platform/alm/package-deployer-tool?tabs=cli)
@@ -21,7 +21,7 @@ The package deployer package can be created in two ways.
  
 We will creating packages using the Package Store Table in this document. Should you use the PAC CLI to create packages, skip down to _**this**_ section to continue.
 
-##### Creating a package via the Package Store Table in Dataverse.
+### Creating a package via the Package Store Table in Dataverse.
 To create a package via the package store table in an environment,  the environment must have the unmanaged solution you want to use to create the package for submission in it.
 
 > [!NOTE]
@@ -32,12 +32,12 @@ To create a package, you must have permissions to export the solution, and creat
 > [!IMPORTANT]
 > Using the Package Store Table to create a package requires that the solution be unmanaged and on the same environment as the Package Store Table your are using to create the package.
 
-###### Setup
+##### Setup
 For the purposes of this explanation, we will be creating a package based on a solution called `mySolution`. This solution is an `unmanaged` solution in the environment we will use to create the package, Once we have created the package we will get a SAS link for the package to use as part of the submission document to the catalog server.
 
 We will use a hypothetical environment called ContosoDev with the instance url of `https://contosodev.crm.dynamics.com` it will be represented by `[Organization URI]`
 
-###### Operation
+##### Operation
 
 1. **Create the initial record in the Package Submission Store table in Dataverse.**
 
@@ -172,18 +172,18 @@ This will return a time boxed SAS link for the package in stored in the Package 
 > [!TIP]
 > The Package Store Table has a related entity called `Catalog Submission Files(mspcat_catalogsubmissionfiles)`.  This entity can be used to store related images, files and documents that you can create SAS links for submitting to the Catalog as part of the submission flow. To use it, you would create records related to the Package Store Table Entry you just created, and upload files to the Catalog Submission Files table.
 
-##### Creating A Submission to Send to Catalog.
+### Creating A Submission to Send to Catalog.
 Creating the submission to the catalog is where you pull the content together from the Package SAS links, Image SAS links, Publisher and Catalog Item info into a request that will be sent to Catalog's Submission API.
 
 In this section, you will assemble the submission document and make the API call to the Catalog Service to Submit the approval request.
 
-###### Setup
+##### Setup
 To make a submission you need to collect a set of information that will be used to describe the publisher, catalog item and how that item will be described and installed by the Catalog.
 
 > [!Note]
-> A sample submission document can be found [**here**](Submission-Document#Sample-Submission-Document.md)
->[TEST](Submission-Document#Sample-Submission-Document.md)
->Details of what are the possible properties of the submission document can be found [**here**](Structure-Documentation#Structure-Documentation.md).
+> A sample submission document can be found [**here**](Submissions#Sample-Submission-Document.md)
+>
+>Details of what are the possible properties of the submission document can be found [**here**](Submissions#Structure-Documentation.md).
 >
 
 For our example,  we will create a submission document that looks like this:
@@ -229,7 +229,7 @@ This submission document describes the application we are submitting and where t
 
 With this document will now create our submission to the catalog. For the purposes of our example the catalog exists in the environment `http://contosocatalog.crm.dynamics.com`.
 
-###### Operation
+##### Operation
 
 1. **Get the Catalog Information for the catalog we are going to submit too.**
 
