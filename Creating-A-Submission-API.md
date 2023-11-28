@@ -181,9 +181,9 @@ In this section, you will assemble the submission document and make the API call
 To make a submission you need to collect a set of information that will be used to describe the publisher, catalog item and how that item will be described and installed by the Catalog.
 
 > [!Note]
-> A sample submission document can be found [**here**](Submissions#Sample-Submission-Document.md)
+> A sample submission document can be found [**here**](Sample-Submission-Document#Sample-Submission-Document.md)
 >
->Details of what are the possible properties of the submission document can be found [**here**](Submissions#Structure-Documentation.md).
+>Details of what are the possible properties of the submission document can be found [**here**](Structure-Documentation#Structure-Documentation.md).
 >
 
 For our example,  we will create a submission document that looks like this:
