@@ -180,40 +180,36 @@ In this section, you will assemble the submission document and make the API call
 ###### Setup
 To make a submission you need to collect a set of information that will be used to describe the publisher, catalog item and how that item will be described and installed by the Catalog.
 
-An example of a minimal submission document. In this case, this is a submission document created based on the "action button" PCF control from [PCF Gallery](https://pcf.gallery/action-button/) created by tanguy.
+> [!Note]
+> A sample submission document can be found [**here**](Submission-Document#Sample-Submission-Document.md)
+>
+>Details of what are the possible properties of the submission document can be found [**here**](Structure-Documentation#Structure-Documentation.md).
+>
 
+For our example,  we will create a submission document that looks like this:
 ```json
 {
   "modelVersion": "1.0.0.0",
   "sourcePortal": 526430005,
   "submissionId": "41a08599-3d02-4e25-84c5-f82909730918",
   "operation": "CreateOrUpdate",
-  "businessJustification": "Imported from PCF Gallery",
   "publisherDetails": {
-    "publisherId": "tanguy_touzard",
-    "publisherDisplayName": "Tanguy Touzard"
+    "publisherId": "john_doe",
+    "publisherDisplayName": "John Doe"
   },
   "catalogItemDefinition": {
-    "id": "action-button",
-    "displayName": "Action Button",
-    "description": "A control to display a button to perform an action.",
+    "id": "mySolution",
+    "displayName": "My Solution",
      "packageFile": {
-      "name": "ExampleSolution_1_0_0_3_managed.zip",
+      "name": "mySolution_1_0_0_2.zip",
       "fileSasLink": "[SASLINK/FILELINK to download package]"
     }
     "offer": {
-      "type": "Component_Collection",
+      "type": "Application",
       "supportsapplicationtypes": [
         "modelApps"
       ],
       "deploymentType": "Normal",
-      "screenshots": [
-        {
-          "name": "https://pcf.gallery/assets/images/action-button.png",
-          "fileSasLink": "https://pcf.gallery/assets/images/action-button.png"
-        }
-      ],
-      "helpLink": "https://pcf.gallery/action-button/",
       "engineeringName": {
         "lastName": "Unknown",
         "email": "unknown@test.com",
@@ -229,6 +225,279 @@ An example of a minimal submission document. In this case, this is a submission 
 }
 ```
 
-This will create a new publisher in the catalog with the publisher ID `tanguy_touzard`, which will be used any time there is an update or additional catalog item for this publisher. It will create new Catalog Item with the Id `action-button` and the display name `Action Button`, as a `Component` type and indicate that this is some there to support Model Apps. It should also be deploying using the `Normal` deployment pattern and includes some screenshots, images, help info and contact info.
+This submission document describes the application we are submitting and where to find the package asset.  as we didn't create any images or screenshots, they are not references in the this document.
 
-Details of what are the possible properties of the submission document can be found [here](Structure-Documentation#Structure-Documentation.md).
+With this document will now create our submission to the catalog. For the purposes of our example the catalog exists in the environment `http://contosocatalog.crm.dynamics.com`.
+
+###### Operation
+
+1. **Get the Catalog Information for the catalog we are going to submit too.**
+
+**Request:**
+
+```http
+
+GET [Catalog Organization URI]/api/data/v9.2/mspcat_GetPowerCatalogInformation()
+Content-Type: application/json; charset=utf-8
+OData-MaxVersion: 4.0
+OData-Version: 4.0
+Accept: application/json
+
+```
+
+**Response:**
+
+```http
+
+HTTP/1.1 200 OK
+OData-Version: 4.0
+
+{
+    "@odata.context": "[Catalog Organization URI]/api/data/v9.1/$metadata#Microsoft.Dynamics.CRM.mspcat_GetPowerCatalogInformationResponse",
+    "ImageLink": null,
+    "SolutionVersion": "1.1.15.105",
+    "CanSubmit": true,
+    "CanRead": true,
+    "CatalogName": "Company",
+    "CatalogDescription": "Catalog for Power Platform applications created by your company."
+}
+```
+
+This will return information about the current catalog, including what the permissions the current user has and the name and description for the catalog. This request is intended to be very fast and provide the minimal permissions and descriptive data for the catalog.
+
+> [!IMPORTANT]
+> To submit to a catalog, the current user must have CanRead = True.
+
+2. **Get Submission details from the catalog.**
+
+**Request:**
+
+```http
+
+GET [Catalog Organization URI]/api/data/v9.2/mspcat_GetPowerCatalogDetails()
+Content-Type: application/json; charset=utf-8
+OData-MaxVersion: 4.0
+OData-Version: 4.0
+Accept: application/json
+
+```
+
+**Response:**
+
+```http
+
+HTTP/1.1 200 OK
+OData-Version: 4.0
+
+{
+    "@odata.context": "[Catalog Organization URI]/api/data/v9.1/$metadata#Microsoft.Dynamics.CRM.mspcat_GetPowerCatalogDetailsResponse",
+    "CatalogDetails": "{\"catalogId\":\"f7a77563-dded-ed11-a809-0022483d78f5\",\"isSuccess\":true,\"sourceOptions\":[{\"id\":526430000,\"userLocalziedLabel\":\"Other\"},{\"id\":526430001,\"userLocalziedLabel\":\"Power Automate Maker Portal\"},{\"id\":526430002,\"userLocalziedLabel\":\"Power Platform Maker Portal\"},{\"id\":526430003,\"userLocalziedLabel\":\"Power Virtual Agents Maker Portal\"},{\"id\":526430004,\"userLocalziedLabel\":\"Power Platform Admin API\"},{\"id\":526430005,\"userLocalziedLabel\":\"PAC CLI\"},{\"id\":526430006,\"userLocalziedLabel\":\"PAC Build Task\"},{\"id\":526430007,\"userLocalziedLabel\":\"Pipelines in Power Platform\"}],\"categoryOptions\":[{\"id\":526430000,\"userLocalziedLabel\":\"Customer Service\"},{\"id\":526430001,\"userLocalziedLabel\":\"Project Management\"},{\"id\":526430002,\"userLocalziedLabel\":\"Calendar Management & Scheduling\"},{\"id\":526430003,\"userLocalziedLabel\":\"Email Management\"},{\"id\":526430004,\"userLocalziedLabel\":\"Files & Documentation\"},{\"id\":526430005,\"userLocalziedLabel\":\"Notification & Reminders\"},{\"id\":526430006,\"userLocalziedLabel\":\"Analytics\"},{\"id\":526430007,\"userLocalziedLabel\":\"Collaboration\"},{\"id\":526430008,\"userLocalziedLabel\":\"Commerce\"},{\"id\":526430009,\"userLocalziedLabel\":\"Finance\"},{\"id\":526430010,\"userLocalziedLabel\":\"Compliance & Legal\"},{\"id\":526430011,\"userLocalziedLabel\":\"Sales\"},{\"id\":526430012,\"userLocalziedLabel\":\"IT Tools\"},{\"id\":526430013,\"userLocalziedLabel\":\"Marketing\"},{\"id\":526430014,\"userLocalziedLabel\":\"Operations & Supply Chain\"},{\"id\":526430015,\"userLocalziedLabel\":\"Internet of Things\"},{\"id\":526430016,\"userLocalziedLabel\":\"AI Machine Learning\"},{\"id\":526430017,\"userLocalziedLabel\":\"Geolocation\"},{\"id\":526430018,\"userLocalziedLabel\":\"Human Resources\"}],\"publisherLocalizedDisplayName\":\"Catalog Publisher\",\"catalogItemLocalizedDisplayName\":\"Catalog Item\"}"
+}
+```
+
+This request returns the details for the catalog, providing the catalog specific ID's for `SourceOptions`, `BusinessCatagories`, and the localized terms for `publisher` and `catalog item`
+
+Decoded, this result looks like this: 
+```json
+{
+    "catalogId": "f7a77563-dded-ed11-a809-0022483d78f5",
+    "isSuccess": true,
+    "sourceOptions": [
+        {
+            "id": 526430000,
+            "userLocalziedLabel": "Other"
+        },
+        {
+            "id": 526430001,
+            "userLocalziedLabel": "Power Automate Maker Portal"
+        },
+        {
+            "id": 526430002,
+            "userLocalziedLabel": "Power Platform Maker Portal"
+        },
+        {
+            "id": 526430003,
+            "userLocalziedLabel": "Power Virtual Agents Maker Portal"
+        },
+        {
+            "id": 526430004,
+            "userLocalziedLabel": "Power Platform Admin API"
+        },
+        {
+            "id": 526430005,
+            "userLocalziedLabel": "PAC CLI"
+        },
+        {
+            "id": 526430006,
+            "userLocalziedLabel": "PAC Build Task"
+        },
+        {
+            "id": 526430007,
+            "userLocalziedLabel": "Pipelines in Power Platform"
+        }
+    ],
+    "categoryOptions": [
+        {
+            "id": 526430000,
+            "userLocalziedLabel": "Customer Service"
+        },
+        {
+            "id": 526430001,
+            "userLocalziedLabel": "Project Management"
+        },
+        {
+            "id": 526430002,
+            "userLocalziedLabel": "Calendar Management & Scheduling"
+        },
+        {
+            "id": 526430003,
+            "userLocalziedLabel": "Email Management"
+        },
+        {
+            "id": 526430004,
+            "userLocalziedLabel": "Files & Documentation"
+        },
+        {
+            "id": 526430005,
+            "userLocalziedLabel": "Notification & Reminders"
+        },
+        {
+            "id": 526430006,
+            "userLocalziedLabel": "Analytics"
+        },
+        {
+            "id": 526430007,
+            "userLocalziedLabel": "Collaboration"
+        },
+        {
+            "id": 526430008,
+            "userLocalziedLabel": "Commerce"
+        },
+        {
+            "id": 526430009,
+            "userLocalziedLabel": "Finance"
+        },
+        {
+            "id": 526430010,
+            "userLocalziedLabel": "Compliance & Legal"
+        },
+        {
+            "id": 526430011,
+            "userLocalziedLabel": "Sales"
+        },
+        {
+            "id": 526430012,
+            "userLocalziedLabel": "IT Tools"
+        },
+        {
+            "id": 526430013,
+            "userLocalziedLabel": "Marketing"
+        },
+        {
+            "id": 526430014,
+            "userLocalziedLabel": "Operations & Supply Chain"
+        },
+        {
+            "id": 526430015,
+            "userLocalziedLabel": "Internet of Things"
+        },
+        {
+            "id": 526430016,
+            "userLocalziedLabel": "AI Machine Learning"
+        },
+        {
+            "id": 526430017,
+            "userLocalziedLabel": "Geolocation"
+        },
+        {
+            "id": 526430018,
+            "userLocalziedLabel": "Human Resources"
+        }
+    ],
+    "publisherLocalizedDisplayName": "Catalog Publisher",
+    "catalogItemLocalizedDisplayName": "Catalog Item"
+}
+```
+
+This information is used to populate the submission document and set the labels for what a Catalog Item and a Publisher should be called for this catalog.
+
+3. **Update the submission document with a value from `SourceOptions` if you want to select a different source option.**
+
+4. **Base64 Encode the submission document**
+
+First we need to base64 encode our submission document. Doing this makes sure that our request will not get mangled as it passes though various API's
+
+The base64 encoded version of the document above is:
+
+```js
+ew0KICAibW9kZWxWZXJzaW9uIjogIjEuMC4wLjAiLA0KICAic291cmNlUG9ydGFsIjogNTI2NDMwMDA1LA0KICAic3VibWlzc2lvbklkIjogIjQxYTA4NTk5LTNkMDItNGUyNS04NGM1LWY4MjkwOTczMDkxOCIsDQogICJvcGVyYXRpb24iOiAiQ3JlYXRlT3JVcGRhdGUiLA0KICAicHVibGlzaGVyRGV0YWlscyI6IHsNCiAgICAicHVibGlzaGVySWQiOiAiam9obl9kb2UiLA0KICAgICJwdWJsaXNoZXJEaXNwbGF5TmFtZSI6ICJKb2huIERvZSINCiAgfSwNCiAgImNhdGFsb2dJdGVtRGVmaW5pdGlvbiI6IHsNCiAgICAiaWQiOiAibXlTb2x1dGlvbiIsDQogICAgImRpc3BsYXlOYW1lIjogIk15IFNvbHV0aW9uIiwNCiAgICAgInBhY2thZ2VGaWxlIjogew0KICAgICAgIm5hbWUiOiAibXlTb2x1dGlvbl8xXzBfMF8yLnppcCIsDQogICAgICAiZmlsZVNhc0xpbmsiOiAiW1NBU0xJTksvRklMRUxJTksgdG8gZG93bmxvYWQgcGFja2FnZV0iDQogICAgfQ0KICAgICJvZmZlciI6IHsNCiAgICAgICJ0eXBlIjogIkFwcGxpY2F0aW9uIiwNCiAgICAgICJzdXBwb3J0c2FwcGxpY2F0aW9udHlwZXMiOiBbDQogICAgICAgICJtb2RlbEFwcHMiDQogICAgICBdLA0KICAgICAgImRlcGxveW1lbnRUeXBlIjogIk5vcm1hbCIsDQogICAgICAiZW5naW5lZXJpbmdOYW1lIjogew0KICAgICAgICAibGFzdE5hbWUiOiAiVW5rbm93biIsDQogICAgICAgICJlbWFpbCI6ICJ1bmtub3duQHRlc3QuY29tIiwNCiAgICAgICAgInBob25lTnVtYmVyIjogIiINCiAgICAgIH0sDQogICAgICAic3VwcG9ydE5hbWUiOiB7DQogICAgICAgICJsYXN0TmFtZSI6ICJVbmtub3duIiwNCiAgICAgICAgImVtYWlsIjogInVua25vd25AdGVzdC5jb20iLA0KICAgICAgICAicGhvbmVOdW1iZXIiOiAiIg0KICAgICAgfQ0KICAgIH0NCiAgfQ0KfQ==
+```
+
+5. **Send Submission Request To Catalog**
+
+**Request:**
+
+> [!WARNING]
+> This post contains a non-working encoded approval request, it is missing the SASLink for the package. It will not successfully submit.
+
+```http
+
+POST [Catalog Organization URI]/api/data/v9.2/mspcat_SubmitCatalogApprovalRequest
+Content-Type: application/json; charset=utf-8
+OData-MaxVersion: 4.0
+OData-Version: 4.0
+Accept: application/json
+
+{
+   "EncodedApprovalRequest" : "ew0KICAibW9kZWxWZXJzaW9uIjogIjEuMC4wLjAiLA0KICAic291cmNlUG9ydGFsIjogNTI2NDMwMDA1LA0KICAic3VibWlzc2lvbklkIjogIjQxYTA4NTk5LTNkMDItNGUyNS04NGM1LWY4MjkwOTczMDkxOCIsDQogICJvcGVyYXRpb24iOiAiQ3JlYXRlT3JVcGRhdGUiLA0KICAicHVibGlzaGVyRGV0YWlscyI6IHsNCiAgICAicHVibGlzaGVySWQiOiAiam9obl9kb2UiLA0KICAgICJwdWJsaXNoZXJEaXNwbGF5TmFtZSI6ICJKb2huIERvZSINCiAgfSwNCiAgImNhdGFsb2dJdGVtRGVmaW5pdGlvbiI6IHsNCiAgICAiaWQiOiAibXlTb2x1dGlvbiIsDQogICAgImRpc3BsYXlOYW1lIjogIk15IFNvbHV0aW9uIiwNCiAgICAgInBhY2thZ2VGaWxlIjogew0KICAgICAgIm5hbWUiOiAibXlTb2x1dGlvbl8xXzBfMF8yLnppcCIsDQogICAgICAiZmlsZVNhc0xpbmsiOiAiW1NBU0xJTksvRklMRUxJTksgdG8gZG93bmxvYWQgcGFja2FnZV0iDQogICAgfQ0KICAgICJvZmZlciI6IHsNCiAgICAgICJ0eXBlIjogIkFwcGxpY2F0aW9uIiwNCiAgICAgICJzdXBwb3J0c2FwcGxpY2F0aW9udHlwZXMiOiBbDQogICAgICAgICJtb2RlbEFwcHMiDQogICAgICBdLA0KICAgICAgImRlcGxveW1lbnRUeXBlIjogIk5vcm1hbCIsDQogICAgICAiZW5naW5lZXJpbmdOYW1lIjogew0KICAgICAgICAibGFzdE5hbWUiOiAiVW5rbm93biIsDQogICAgICAgICJlbWFpbCI6ICJ1bmtub3duQHRlc3QuY29tIiwNCiAgICAgICAgInBob25lTnVtYmVyIjogIiINCiAgICAgIH0sDQogICAgICAic3VwcG9ydE5hbWUiOiB7DQogICAgICAgICJsYXN0TmFtZSI6ICJVbmtub3duIiwNCiAgICAgICAgImVtYWlsIjogInVua25vd25AdGVzdC5jb20iLA0KICAgICAgICAicGhvbmVOdW1iZXIiOiAiIg0KICAgICAgfQ0KICAgIH0NCiAgfQ0KfQ=="
+}
+
+```
+
+**Response:**
+
+```http
+
+HTTP/1.1 200 OK
+OData-Version: 4.0
+
+{
+    "@odata.context": "[Catalog Organization URI]/api/data/v9.1/$metadata#Microsoft.Dynamics.CRM.mspcat_SubmitCatalogApprovalRequestResponse",
+    "AsyncOperationId": "1be470b5-9813-41cc-8936-c21111546e42",
+    "CertificationRequestId": "239df49f-7f8d-ee11-8179-002248b1f6ee"
+}
+```
+
+This will return the approval request ID to track your approval.
+
+6. **Poll for status of certification request**
+
+**Request:**
+
+```http
+
+GET [Catalog Organization URI]/api/data/v9.2/mspcat_GetPowerCatalogInformation()
+Content-Type: application/json; charset=utf-8
+OData-MaxVersion: 4.0
+OData-Version: 4.0
+Accept: application/json
+
+```
+
+**Response:**
+
+```http
+
+HTTP/1.1 200 OK
+OData-Version: 4.0
+
+{
+    "@odata.context": "[Catalog Organization URI]/api/data/v9.1/$metadata#Microsoft.Dynamics.CRM.mspcat_GetPowerCatalogInformationResponse",
+    "ImageLink": null,
+    "SolutionVersion": "1.1.15.105",
+    "CanSubmit": true,
+    "CanRead": true,
+    "CatalogName": "Company",
+    "CatalogDescription": "Catalog for Power Platform applications created by your company."
+}
+```

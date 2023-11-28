@@ -51,7 +51,7 @@
 |Key  |Description  |Type  |Required  |
 |---------|---------|---------|---------|
 |businessCategories     | List if OptionSet Id's respected by the target catalog, used to identify the business catagories that should be associated with this catalog item       |Array of int's         |No         |
-|itemType     |Type of Catalog Item, Can be either "Application" or "Component_Collection"         |String         |Yes         |
+|itemType     |Type of Catalog Item, Can be either `Application` or `Component_Collection`|String         |Yes         |
 |supportsApplicationTypes     |This a list of the supported application types. At the time of this writing, the list of allowed applications is <ul><li>CanvasApps</li><li>ModelApps</li><li>PowerPortals</li><li>PowerAutomate</li></ul>         |Array of strings         |No         |
 |deploymentType     |This indicates the type of deployment that should be used to deploy this catalog item. Two deployment types are currently supported <ul><li>**Normal** - This respects the type of solution(s) in the catalog item</li><li>**Template** - This will deploy the catalog item as a template, only unmanaged solutions are allowed in the catalog item.</li></ul>         |String         |Yes         |
 |searchKeywords     |List of strings used to help describe this catalog item         |Array of strings         |No         |
