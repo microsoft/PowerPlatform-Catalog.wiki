@@ -182,7 +182,7 @@ To make a submission you need to collect a set of information that will be used 
 
 > [!Note]
 > A sample submission document can be found [**here**](Submission-Document#Sample-Submission-Document.md)
->
+>[TEST](Submission-Document#Sample-Submission-Document.md)
 >Details of what are the possible properties of the submission document can be found [**here**](Structure-Documentation#Structure-Documentation.md).
 >
 
