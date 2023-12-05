@@ -186,6 +186,12 @@ To make a submission you need to collect a set of information that will be used 
 >Details of what are the possible properties of the submission document can be found [**here**](Structure-Documentation#Structure-Documentation.md).
 >
 
+> [!Important]
+> `publisherDetails.publisherId` should be considered the UNIQUE identifier for this publisher
+> `catalogItemDefinition.id` is the UNIQUE identityer for this catalog item. It must be used anytime an update or revision to this Catalog Item is Submitted.
+>
+> `publisherDetails.publisherId`.`catalogItemDefinition.id` UNIQUELY identifies this Catalog Item with its publisher. A Catalog Item and its solution unique name can only be owned by ONE catalog item by publisher.
+
 For our example,  we will create a submission document that looks like this:
 ```json
 {
@@ -297,7 +303,7 @@ OData-Version: 4.0
 
 This request returns the details for the catalog, providing the catalog specific ID's for `SourceOptions`, `BusinessCatagories`, and the localized terms for `publisher` and `catalog item`
 
-Decoded, this result looks like this: 
+Decoded, this result looks like this:
 ```json
 {
     "catalogId": "f7a77563-dded-ed11-a809-0022483d78f5",
@@ -476,10 +482,11 @@ This will return the approval request ID to track your approval.
 
 ```http
 
-GET [Catalog Organization URI]/api/data/v9.2/mspcat_GetPowerCatalogInformation()
+GET [Catalog Organization URI]/api/data/v9.2/mspcat_certificationrequests(cf0edca9-8d7f-ee11-8179-002248af89ad)?$select=statuscode
 Content-Type: application/json; charset=utf-8
 OData-MaxVersion: 4.0
 OData-Version: 4.0
+Prefer: odata.include-annotations=OData.Community.Display.V1.FormattedValue
 Accept: application/json
 
 ```
@@ -492,12 +499,20 @@ HTTP/1.1 200 OK
 OData-Version: 4.0
 
 {
-    "@odata.context": "[Catalog Organization URI]/api/data/v9.1/$metadata#Microsoft.Dynamics.CRM.mspcat_GetPowerCatalogInformationResponse",
-    "ImageLink": null,
-    "SolutionVersion": "1.1.15.105",
-    "CanSubmit": true,
-    "CanRead": true,
-    "CatalogName": "Company",
-    "CatalogDescription": "Catalog for Power Platform applications created by your company."
+    "@odata.context": "https://cancat3.crm3.dynamics.com/api/data/v9.1/$metadata#mspcat_certificationrequests(statuscode)/$entity",
+    "@odata.etag": "W/\"7796305\"",
+    "statuscode@OData.Community.Display.V1.FormattedValue": "Submitted",
+    "statuscode": 1,
+    "mspcat_certificationrequestid": "cf0edca9-8d7f-ee11-8179-002248af89ad"
 }
 ```
+
+This will provide the current status of the approval request. There are a number of possible states.  You can find the full list [**here**](Approval-StatusCodes#Approval-StatusCodes.md).
+
+In our case, we are looking for either a "Complete", "FailedPreValidation", ,"Abandon" or "Rejected".
+
+Success is considered "Complete".
+
+#### Operation completed.
+
+At this point you have created and completed a submission to the Catalog system.  You should now see it when you list published items from the catalog.
