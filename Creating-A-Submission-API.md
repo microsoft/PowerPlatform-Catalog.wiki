@@ -70,6 +70,7 @@ OData-EntityId: [Organization URI]/api/data/v9.2/mspcat_packagestores(1f9ed1ad-d
 ```
 
 This process creates a record in the Package Submission Store table, it sets he operation type to the localized version of `Create Package` which is id `958090001` and it sets the intended deployment type to the localzied version of `Standard` which is id `526430000`
+
 2. **Update the State if the record in the Package Submission Store to Submitted**
 
 **Request:**
@@ -98,6 +99,7 @@ OData-EntityId: [Organization URI]/api/data/v9.2/mspcat_packagestores(1f9ed1ad-d
 ```
 
 This command updates the previsouly created Package Store Table Record from `Draft` (the default state) to `Submitted`.  This causes the system to begin working on this record.
+
 3. **Poll for process to complete**
 
 **Request:**
