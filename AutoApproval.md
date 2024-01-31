@@ -10,7 +10,7 @@ This configuration is done in the Catalog Manager application and you require at
 Catalog wide auto approval allows you to configure the catalog to automatically approve all submissions to it, regardless of source, with no human approval.  
 
 > [!WARNING]
-> Enabling this feature will automatically approve all submissions and make them immediately available to the published applications list.  This will make those applications immediately available to install to any consumer who has access to this catalog.  When enabled, all other auto approval and manual approval behaviors are ignored.
+> Enabling this feature will automatically approve all submissions and make them immediately available to the published applications list.  **This will make those applications immediately available to install to any consumer who has access to this catalog**.  When enabled, all other auto approval and manual approval behaviors are ignored.
 
 To enable this feature, you would go to catalog settings, and set Auto Approval to “on”.
 See this walk though for specific steps.
