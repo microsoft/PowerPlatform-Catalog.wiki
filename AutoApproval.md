@@ -15,7 +15,7 @@ Catalog wide auto approval allows you to configure the catalog to automatically 
 To enable this feature, you would go to catalog settings, and set Auto Approval to “on”.
 See this walk though for specific steps.
 
-:::image type="content" source="EnableAutoApproval.gif" alt-text="Walk though on enabling auto approval for a Catalog Manager":::
+![Walk though on enabling auto approval for a Catalog Manager](EnableAutoApproval.gif)
 
 ### Catalog Item Auto Approval
 Catalog item auto approval enabled you to configure a given publisher to allow auto approval for catalog items and a catalog item’s subsequent revisions to be auto approved, after the initial request is processed.  
@@ -33,7 +33,7 @@ For Catalog Item Auto Approval to work, the following conditions need to be in p
 
 To enable this feature for a given publisher and a catalog item it owns.
 
-:::image type="content" source="EnablePublisherAutoApproval.gif" alt-text="Walk though on enabling auto approval for a Catalog Publisher and Catalog Item":::
+![Walk though on enabling auto approval for a Catalog Publisher and Catalog Item](EnablePublisherAutoApproval.gif)
 
 Once this is done, subsequent updates to the Catalog Item: SAP Procurement template, in the Publisher: Microsoft Power Platform will be automatically approved by the Catalog Manager. 
 
